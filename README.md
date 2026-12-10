@@ -23,6 +23,7 @@
 | 3     | FSDP2                   | 2    | Memory per GPU, largest model that fits   |
 | 4     | FP8 with torchao        | 1, 2 | Speed-up and loss against BF16            |
 | 5     | Profiling               | 2    | Compute and communication overlap, traces |
+| 6     | JAX baseline            | 1    | Tokens/s and loss against PyTorch         |
 
 ## Layout
 
