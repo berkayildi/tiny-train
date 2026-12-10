@@ -16,24 +16,24 @@
 
 ## Roadmap
 
-| Phase | Setup                       | GPUs | Measures                                  |
-| ----- | --------------------------- | ---- | ----------------------------------------- |
-| 1     | Baseline, FP32 and BF16     | 1    | Tokens/s, MFU, memory, loss               |
-| 2     | DDP                         | 2    | Scaling efficiency against 1 GPU          |
-| 3     | FSDP2                       | 2    | Memory per GPU, largest model that fits   |
-| 4     | FP8 with torchao            | 1, 2 | Speed-up and loss against BF16            |
-| 5     | Profiling                   | 2    | Compute and communication overlap, traces |
+| Phase | Setup                   | GPUs | Measures                                  |
+| ----- | ----------------------- | ---- | ----------------------------------------- |
+| 1     | Baseline, FP32 and BF16 | 1    | Tokens/s, MFU, memory, loss               |
+| 2     | DDP                     | 2    | Scaling efficiency against 1 GPU          |
+| 3     | FSDP2                   | 2    | Memory per GPU, largest model that fits   |
+| 4     | FP8 with torchao        | 1, 2 | Speed-up and loss against BF16            |
+| 5     | Profiling               | 2    | Compute and communication overlap, traces |
 
 ## Layout
 
-| Path               | Content                                          |
-| ------------------ | ------------------------------------------------ |
-| `src/tiny_train/`  | Model, data loader and training loop             |
-| `configs/`         | Model sizes and run settings                     |
-| `scripts/`         | RunPod setup and `torchrun` launch scripts       |
-| `bench/`           | Benchmark runs and the scripts that make tables  |
-| `tests/`           | CPU tests for the model, data and parallel setup |
-| `docs/`            | Profiles, charts and a note for each phase       |
+| Path              | Content                                          |
+| ----------------- | ------------------------------------------------ |
+| `src/tiny_train/` | Model, data loader and training loop             |
+| `configs/`        | Model sizes and run settings                     |
+| `scripts/`        | RunPod setup and `torchrun` launch scripts       |
+| `bench/`          | Benchmark runs and the scripts that make tables  |
+| `tests/`          | CPU tests for the model, data and parallel setup |
+| `docs/`           | Profiles, charts and a note for each phase       |
 
 ## Setup
 
