@@ -2,7 +2,7 @@
 
 > Train a small GPT on 2 GPUs with DDP, FSDP2 and FP8, then benchmark and profile each setup.
 
-- Last update: 2026-12-10
+- Last update: 2026-12-19
 
 ---
 
@@ -11,7 +11,9 @@
 - Goal: train a GPT-2 style model on 1 and 2 GPUs. Compare DDP, FSDP2, BF16 and FP8.
 - Each setup reports tokens per second, MFU, peak memory per GPU and loss against the BF16 baseline.
 - Each setup gets a PyTorch profiler trace and a short note on its bottleneck.
-- Hardware: 2 H100 GPUs on RunPod, billed by the second. FP8 needs H100. Budget about $50.
+- Hardware: 2 H100 GPUs on RunPod, billed by the second. FP8 needs H100.
+- Budget: about $5 an hour, under $50 in total.
+- Design decisions are in [docs/design.md](docs/design.md).
 - Tests run on CPU, so no GPU is needed for development.
 
 ## Roadmap
@@ -24,6 +26,7 @@
 | 4     | FP8 with torchao        | 1, 2 | Speed-up and loss against BF16            |
 | 5     | Profiling               | 2    | Compute and communication overlap, traces |
 | 6     | JAX baseline            | 1    | Tokens/s and loss against PyTorch         |
+| 7     | Publish                 | -    | Results table, charts, public repo        |
 
 ## Layout
 
@@ -48,8 +51,12 @@
 
 Results go here after each phase. Each row gives the setup, the model size and the measures.
 
-| Setup | Model | GPUs | Tokens/s | MFU | Peak memory (GB) | Loss |
-| ----- | ----- | ---- | -------- | --- | ---------------- | ---- |
+<!-- results:start -->
+
+| Setup | Precision | Model | GPUs | Tokens/s | MFU | Peak memory (GB) | Loss |
+| ----- | --------- | ----- | ---- | -------- | --- | ---------------- | ---- |
+
+<!-- results:end -->
 
 ## Licence
 
