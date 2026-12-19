@@ -1,0 +1,8 @@
+name: gpt-tiny
+n_layer: 2
+n_embd: 64
+n_head: 4
+block_size: 64
+vocab_size: 512
+micro_batch: 4
+checkpoint: false

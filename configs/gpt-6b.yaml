@@ -1,0 +1,7 @@
+name: gpt-6b
+n_layer: 40
+n_embd: 3584
+n_head: 28
+block_size: 1024
+micro_batch: 2
+checkpoint: true
