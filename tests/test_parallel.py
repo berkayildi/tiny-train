@@ -19,6 +19,7 @@ def _free_port() -> int:
 
 def _worker(rank, world, port, argv, out):
     os.environ.update(
+        CUDA_VISIBLE_DEVICES="",
         RANK=str(rank),
         WORLD_SIZE=str(world),
         LOCAL_RANK=str(rank),
