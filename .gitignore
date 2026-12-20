@@ -14,3 +14,4 @@ runs/
 *.nsys-rep
 *.pt.trace.json
 .DS_Store
+docs/traces/
