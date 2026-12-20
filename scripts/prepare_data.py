@@ -1,6 +1,8 @@
 """Tokenise FineWeb-Edu into uint16 shards with the GPT-2 tokeniser."""
 
 import argparse
+import os
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -14,6 +16,18 @@ EOT = ENC.eot_token
 
 def encode(text: str) -> np.ndarray:
     return np.array(ENC.encode_ordinary(text) + [EOT], dtype=np.uint16)
+
+
+def encoded(pool: Pool, ds, size: int):
+    """Yield token arrays, one batch of documents at a time."""
+    batch = []
+    for row in ds:
+        batch.append(row["text"])
+        if len(batch) == size:
+            yield from pool.map(encode, batch, chunksize=64)
+            batch = []
+    if batch:
+        yield from pool.map(encode, batch, chunksize=64)
 
 
 def save(tokens: np.ndarray, path: Path) -> None:
@@ -40,7 +54,7 @@ def main() -> None:
     buf = np.empty(args.shard_tokens, dtype=np.uint16)
     fill, shard, total = 0, 0, 0
     with Pool(args.workers) as pool:
-        for toks in pool.imap(encode, (row["text"] for row in ds), chunksize=64):
+        for toks in encoded(pool, ds, args.workers * 256):
             while len(toks):
                 take = min(len(toks), args.shard_tokens - fill)
                 buf[fill : fill + take] = toks[:take]
@@ -58,3 +72,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    sys.stdout.flush()
+    # Skip interpreter teardown: the Arrow thread pool can deadlock on exit.
+    os._exit(0)

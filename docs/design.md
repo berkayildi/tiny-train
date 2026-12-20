@@ -2,30 +2,31 @@
 
 > Design decisions for all phases. Public scope and results are in [README.md](../README.md).
 
-- Last update: 2026-12-19
+- Last update: 2026-12-20
 
 ---
 
 ## Summary
 
-- Three model sizes: `gpt-124m`, `gpt-1.3b` and `gpt-6b`.
+- GPU runs use two model sizes: `gpt-124m` and `gpt-1.3b`.
 - Data is FineWeb-Edu `sample-10BT`, tokenised with GPT-2 `tiktoken` into `uint16` shards.
 - Each benchmark run times 100 steps after 20 warmup steps and writes one JSON line.
 - DDP, FSDP2 and FP8 share one training loop. A config flag selects the setup.
-- The JAX baseline uses Flax NNX with the same config and data.
+- The `gpt-6b` and JAX code passes the CPU tests. The budget does not include GPU runs for them.
 
 ## Models
 
 | Config     | Layers | Width | Heads | Context | Parameters | Phases     |
 | ---------- | ------ | ----- | ----- | ------- | ---------- | ---------- |
-| `gpt-124m` | 12     | 768   | 12    | 1024    | 124M       | 1, 2, 4-6  |
-| `gpt-1.3b` | 24     | 2048  | 16    | 1024    | 1.3B       | 4          |
-| `gpt-6b`   | 40     | 3584  | 28    | 1024    | 6.3B       | 3          |
+| `gpt-124m` | 12     | 768   | 12    | 1024    | 124M       | 1-5        |
+| `gpt-1.3b` | 24     | 2048  | 16    | 1024    | 1.3B       | 2-5        |
+| `gpt-6b`   | 40     | 3584  | 28    | 1024    | 6.3B       | None       |
 
 - The model is GPT-2: pre-norm blocks, GELU MLP, tied embeddings, `scaled_dot_product_attention`.
 - FP8 gives no speed-up on `gpt-124m`, because its matrix multiplies are small. Phase 4 also uses `gpt-1.3b`.
 - `gpt-6b` needs about 100 GB with AdamW in FP32. It does not fit on one 80 GB GPU with DDP.
 - FSDP2 on 2 GPUs keeps about 50 GB per GPU. Activation checkpointing is on for `gpt-6b`.
+- Phase 3 compares FSDP2 and DDP memory per GPU on `gpt-1.3b`.
 
 ## Data
 
@@ -40,7 +41,8 @@
 - Linear warmup for 100 steps, then cosine decay to 10% of the peak lr.
 - Global batch is 0.5M tokens. Gradient accumulation fills the gap from the micro batch.
 - `torch.compile` is on for all GPU runs.
-- Loss runs train `gpt-124m` for 1000 steps in BF16, FP8 and JAX.
+- The loss run trains `gpt-124m` for 1000 steps in BF16.
+- FP8 loss is the final loss of the 50-step `gpt-1.3b` runs against BF16.
 
 ## Parallel setups
 
