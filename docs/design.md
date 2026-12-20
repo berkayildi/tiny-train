@@ -64,8 +64,8 @@
 ## Profiling
 
 - `torch.profiler` with wait=1, warmup=2, active=3 on each rank.
-- Traces go to `docs/traces/` and open in Perfetto.
-- Each setup gets one screenshot and a short note on its bottleneck.
+- Traces go to `docs/traces/` and open in Perfetto. They are too large for git.
+- The README gives the kernel time split and the communication overlap for each trace.
 
 ## JAX baseline
 
